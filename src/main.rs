@@ -125,7 +125,7 @@ fn compile_file(options: &CommandLineArguments, source: Source) {
         eprintln!("{ast:#?}");
     }
 
-    let compiler = feathervm_compiler::Compiler::new();
+    let mut compiler = feathervm_compiler::Compiler::new();
 
     let blocks = compiler.compile(&ast).unwrap();
 
