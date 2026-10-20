@@ -321,6 +321,9 @@ dependencies = [
 [[package]]
 name = "feathervm-interpreter"
 version = "0.1.0"
+dependencies = [
+ "feathervm-definitions",
+]
 
 [[package]]
 name = "find-msvc-tools"
