@@ -1,8 +1,9 @@
 use std::sync::Arc;
 
+use feathervm_definitions::block::BlockValue;
 use log::info;
 
-use flylang_common::source::Source;
+use flylang_common::{source::Source, spanned::Spanned};
 use flylang_diagnostics::error::DiagnosticsReport;
 use flylang_lexparse_glue::LoadingError;
 
@@ -96,7 +97,7 @@ fn show_help() {
     println!("  To be added soon.");
 }
 
-fn compile_file(options: &CommandLineArguments, source: Source) {
+fn compile_file(options: &CommandLineArguments, source: Source) -> Vec<BlockValue> {
     let source = Arc::new(source);
 
     if options.show_lexems {
@@ -127,9 +128,18 @@ fn compile_file(options: &CommandLineArguments, source: Source) {
 
     let mut compiler = feathervm_compiler::Compiler::new();
 
-    let blocks = compiler.compile(&ast).unwrap();
+    let blocks = match compiler.compile(&ast) {
+        Ok(a) => a,
+        Err(e) => {
+            eprintln!("compiler error: {}", e);
+
+            std::process::exit(1);
+        }
+    };
 
     println!("{blocks:#?}");
+
+    blocks
 }
 
 fn main() -> std::io::Result<()> {
@@ -175,7 +185,18 @@ fn main() -> std::io::Result<()> {
 
     let source_code = std::fs::read_to_string(&filepath)?;
 
-    compile_file(&cmd_opts, Source::new(filepath, source_code));
+    let blocks = compile_file(&cmd_opts, Source::new(filepath, source_code));
+
+    let mut ipr = feathervm_interpreter::Interpreter::new(blocks);
+
+    match ipr.run() {
+        Ok(result) => info!("Program finished with result: {result:?}"),
+        Err(error) => {
+            eprintln!("{}", error.render());
+
+            std::process::exit(1);
+        }
+    }
 
     // run_file(&cmd_opts, Source::new(filepath, source_code));
 

@@ -7,10 +7,14 @@ edition = "2024"
 members = [
     "lang/analyzer",
     "lang/common",
-    "lang/diagnostics", "lang/feathervm", "lang/feathervm-compiler", "lang/feathervm-definitions", "lang/feathervm-interpreter",
+    "lang/diagnostics",
+    "lang/feathervm",
+    "lang/feathervm-compiler",
+    "lang/feathervm-definitions",
+    "lang/feathervm-interpreter",
     "lang/lexer",
     "lang/lexparse-glue",
-    "lang/parser"
+    "lang/parser",
 ]
 
 [dependencies]
@@ -21,6 +25,8 @@ flylang-ast-analyzer = { path = "lang/analyzer/" }
 flylang-lexparse-glue = { path = "lang/lexparse-glue/" }
 flylang-diagnostics = { path = "lang/diagnostics/" }
 feathervm-compiler = { path = "lang/feathervm-compiler" }
+feathervm-interpreter = { path = "lang/feathervm-interpreter" }
+feathervm-definitions = { path = "lang/feathervm-definitions" }
 
 log = "0.4.29"
 env_logger = "0.11.8"

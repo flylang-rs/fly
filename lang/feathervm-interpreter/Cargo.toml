@@ -4,4 +4,15 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+flylang-common = { path = "../common/" }
+flylang-parser = { path = "../parser/" }
+flylang-diagnostics = { path = "../diagnostics/" }
 feathervm-definitions = { path = "../feathervm-definitions/" }
+
+dumpster = "2.1.0"
+log = "0.4.35"
+
+[dev-dependencies]
+feathervm-compiler = { path = "../feathervm-compiler" }
+flylang-lexparse-glue = { path = "../lexparse-glue" }
+log = "0.4.35"
